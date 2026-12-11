@@ -6,6 +6,7 @@ import { config } from './wagmi.ts';
 import { AuthProvider } from './context/AuthContext.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import App from './App.tsx';
+import '@aomi-labs/widget/styles.css';
 import './index.css';
 
 const queryClient = new QueryClient({

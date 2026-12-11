@@ -12,6 +12,7 @@ import {
   Droplets,
 } from 'lucide-react';
 import { truncateAddress, getExplorerAddressUrl } from '../contract/config.ts';
+import { AomiEscrowSection } from './AomiEscrowSection.tsx';
 import { useAppAuth } from '../context/AuthContext.tsx';
 import { DealDisplay, DealStatus } from '../types.ts';
 
@@ -142,6 +143,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {/* Desktop Navigation Links */}
             <nav className="hidden md:flex items-center gap-6 text-xs text-slate-400 font-medium">
+              <a href="#ask-aomi" className="hover:text-white transition-colors">
+                Ask Aomi
+              </a>
               <a href="#how-it-works" className="hover:text-white transition-colors">
                 How It Works
               </a>
@@ -249,6 +253,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <span className="text-[10px] text-teal-400 mt-0.5 block">Fast & low fees</span>
             </div>
           </div>
+        </section>
+
+        <section className="px-4 sm:px-6 lg:px-8 pb-4 max-w-7xl mx-auto w-full">
+          <AomiEscrowSection
+            contractAddress={contractAddress}
+            userAddress={profile.address}
+          />
         </section>
 
         {/* Interactive Workflow Section */}

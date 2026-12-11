@@ -9,6 +9,7 @@ import { ContractConfigModal } from './components/ContractConfigModal.tsx';
 import { PrivyAuthModal } from './components/PrivyAuthModal.tsx';
 import { LandingPage } from './components/LandingPage.tsx';
 import { OpeningLoader } from './components/OpeningLoader.tsx';
+import { AomiEscrowSection, scrollToAomi } from './components/AomiEscrowSection.tsx';
 import { useEscrow } from './hooks/useEscrow.ts';
 import { useAppAuth } from './context/AuthContext.tsx';
 import { ShieldCheck, Plus, ExternalLink, Droplets, Lock } from 'lucide-react';
@@ -93,6 +94,7 @@ export default function App() {
         onRefresh={refreshDeals}
         isRefreshing={isDealsLoading}
         onGoToLanding={() => setCurrentView('landing')}
+        onAskAomi={scrollToAomi}
       />
 
       {/* Main Container */}
@@ -134,6 +136,11 @@ export default function App() {
             </div>
           </div>
         </div>
+
+        <AomiEscrowSection
+          contractAddress={contractAddress}
+          userAddress={userAddress}
+        />
 
         {/* Protocol Live Stats */}
         <ProtocolStats
