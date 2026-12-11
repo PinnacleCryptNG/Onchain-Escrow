@@ -13,6 +13,7 @@ interface NavbarProps {
   onRefresh: () => void;
   isRefreshing: boolean;
   onGoToLanding?: () => void;
+  onAskAomi?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -24,6 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onRefresh,
   isRefreshing,
   onGoToLanding,
+  onAskAomi,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { profile } = useAppAuth();
@@ -64,6 +66,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="text-slate-400 hover:text-white transition-colors cursor-pointer"
                 >
                   Overview
+                </button>
+                <span className="text-slate-700">|</span>
+              </>
+            )}
+            {onAskAomi && (
+              <>
+                <button
+                  onClick={onAskAomi}
+                  className="text-slate-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  Ask Aomi
                 </button>
                 <span className="text-slate-700">|</span>
               </>
@@ -144,6 +157,17 @@ export const Navbar: React.FC<NavbarProps> = ({
         {mobileMenuOpen && (
           <div className="sm:hidden border-t border-slate-800/80 py-3 space-y-2 animate-in fade-in slide-in-from-top-2 duration-150">
             <div className="grid grid-cols-2 gap-2 text-xs">
+              {onAskAomi && (
+                <button
+                  onClick={() => {
+                    onAskAomi();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="col-span-2 flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 active:bg-emerald-500/15 transition-colors"
+                >
+                  <span>Ask Aomi</span>
+                </button>
+              )}
               {/* Refresh in mobile menu - only when authenticated */}
               {isAuthenticated ? (
                 <button

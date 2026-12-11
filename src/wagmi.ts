@@ -4,7 +4,7 @@ import { injected } from 'wagmi/connectors';
 
 const alchemyKey = import.meta.env.VITE_ALCHEMY_API_KEY;
 
-const baseSepoliaRpcUrl = alchemyKey 
+export const baseSepoliaRpcUrl = alchemyKey
   ? `https://base-sepolia.g.alchemy.com/v2/${alchemyKey}`
   : 'https://sepolia.base.org';
 

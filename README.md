@@ -56,8 +56,26 @@ function releaseFunds(uint256 _dealId) external nonReentrant {
 - **Smart Contract**: Solidity `0.8.20` (`/contracts/Escrow.sol`)
 - **Target Network**: Base Sepolia Testnet
 - **Frontend**: React 19 + TypeScript + Vite + Tailwind CSS
-- **Web3 Layer**: Viem + Wagmi v2 + RainbowKit
+- **Web3 Layer**: Viem + Wagmi + injected wallets on Base Sepolia
+- **Assistant**: [Aomi](https://aomi.dev) (`@aomi-labs/widget`) turns plain-language escrow requests into simulated Base Sepolia transactions the visitor's wallet signs
 - **RPC & Explorer**: Alchemy / Base Public RPC + Basescan Sepolia
+
+---
+
+## Aomi
+
+The **Ask Aomi** panel is on the landing page and the dashboard. It starts in guest mode: no API key, and no wallet required to read deal status. Prompts cover escrow status, wallet balance, creating a funded deal, releasing funds, and reclaiming after the deadline. They target the configured escrow contract on Base Sepolia (chain id `84532`).
+
+Aomi connects its own browser wallet, limited to Base Sepolia. Connect that wallet inside the chat when a prompt prepares a transaction. The app's existing wallet login still creates and settles deals from the deal list.
+
+The address shipped in `VITE_ESCROW_CONTRACT_ADDRESS` currently has no bytecode on Base Sepolia, so a status prompt reports that instead of a deal list. Point that variable at a deployment that contains the escrow contract before a create, release, or refund can be signed.
+
+```env
+# Optional. Empty values keep public guest chat.
+VITE_AOMI_BASE_URL=""
+VITE_AOMI_AGENT=""
+VITE_AOMI_API_KEY=""
+```
 
 ---
 
@@ -72,6 +90,11 @@ VITE_WALLETCONNECT_PROJECT_ID="c4f79cc821944d9680842e34466bfbd"
 
 # Deployed Escrow Contract Address on Base Sepolia
 VITE_ESCROW_CONTRACT_ADDRESS="0x9A48F9E8cD6F27a8B8b9c8B72e12B4c6198C51E2"
+
+# Optional Aomi overrides. Leave empty for guest chat against https://aomi.chat.
+VITE_AOMI_BASE_URL=""
+VITE_AOMI_AGENT=""
+VITE_AOMI_API_KEY=""
 
 # Deployer credentials for contract deployment (Do not commit secrets)
 DEPLOYER_PRIVATE_KEY=""
